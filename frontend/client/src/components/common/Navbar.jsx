@@ -18,13 +18,7 @@ const Navbar = () => {
   return (
     <header className="navbar">
       <div className="nav-brand" style={{ cursor: 'pointer' }} onClick={() => navigate('/')}>
-        <svg className="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-          <rect width="20" height="12" x="2" y="6" rx="2" />
-          <path d="M12 12h.01" />
-          <path d="M17 12h.01" />
-          <path d="M7 12h.01" />
-        </svg>
-        <span>Cine<span className="brand-accent">Pass</span></span>
+        <img src="/logo.svg" alt="ShowTime" style={{ height: '48px', width: 'auto', borderRadius: '8px' }} />
       </div>
 
       <nav>

@@ -14,13 +14,8 @@ const Navbar = () => {
   return (
     <header className="navbar">
       <Link to="/" className="nav-brand">
-        <svg className="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-          <rect width="20" height="12" x="2" y="6" rx="2" />
-          <path d="M12 12h.01" />
-          <path d="M17 12h.01" />
-          <path d="M7 12h.01" />
-        </svg>
-        <span>Cine<span className="brand-accent">Pass</span> <span style={{ fontSize: '0.8rem', opacity: 0.8, letterSpacing: '1px', textTransform: 'uppercase', background: 'var(--primary-glow)', padding: '2px 8px', borderRadius: '4px', border: '1px solid var(--primary)', marginLeft: '6px' }}>Manager</span></span>
+        <img src="/logo.svg" alt="ShowTime" style={{ height: '48px', width: 'auto', borderRadius: '8px' }} />
+        <span style={{ fontSize: '0.8rem', opacity: 0.8, letterSpacing: '1px', textTransform: 'uppercase', background: 'var(--primary-glow)', padding: '2px 8px', borderRadius: '4px', border: '1px solid var(--primary)', marginLeft: '6px' }}>Manager</span>
       </Link>
 
       {user && (
