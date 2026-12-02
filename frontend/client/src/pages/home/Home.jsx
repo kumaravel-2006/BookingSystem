@@ -26,10 +26,12 @@ const Home = () => {
         // Normalize fields (minPrice -> ticketPrice, imageUrl -> poster)
         const normalized = list.map(m => ({
           ...m,
-          ticketPrice: m.minPrice,
+          ticketPrice: m.minPrice ?? 0,
           poster: m.imageUrl || '/hero_movie.png',
           genre: m.category,
-          format: '2D / 3D / IMAX'
+          type: m.category,
+          format: '2D / 3D / IMAX',
+          rating: m.rating || '4.8'
         }));
         setMovies(normalized);
       } catch (err) {
@@ -62,8 +64,8 @@ const Home = () => {
         activeTab === 'showing' ? movie.status === 'PUBLISHED' :
         activeTab === 'coming_soon' ? movie.status === 'DRAFT' :
         true; // trending / all
-      const matchesSearch = movie.title.toLowerCase().includes(searchQuery.toLowerCase());
-      const matchesGenre = selectedGenre === 'All' || movie.category.toLowerCase() === selectedGenre.toLowerCase();
+      const matchesSearch = (movie.title || '').toLowerCase().includes(searchQuery.toLowerCase());
+      const matchesGenre = selectedGenre === 'All' || (movie.category || '').toLowerCase() === selectedGenre.toLowerCase();
       return matchesCategory && matchesSearch && matchesGenre;
     });
   }, [activeTab, searchQuery, selectedGenre, movies]);

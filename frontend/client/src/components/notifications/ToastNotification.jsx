@@ -1,16 +1,24 @@
 import React, { useEffect } from 'react';
+import { useNotifications } from '../../context/NotificationContext';
 
 const ToastNotification = ({ message, type = 'info', show, onClose, duration = 3000 }) => {
+  const ctx = useNotifications();
+  const latest = ctx?.notifications?.[ctx.notifications.length - 1];
+  const activeMessage = message ?? latest?.message;
+  const activeType = message ? type : (latest?.type || 'info');
+  const isVisible = show !== undefined ? show : Boolean(latest);
+  const handleClose = onClose ?? (() => latest && ctx.removeNotification(latest.id));
+
   useEffect(() => {
-    if (show && onClose) {
+    if (isVisible && handleClose && show !== undefined) {
       const timer = setTimeout(() => {
-        onClose();
+        handleClose();
       }, duration);
       return () => clearTimeout(timer);
     }
-  }, [show, duration, onClose]);
+  }, [isVisible, duration, show, handleClose]);
 
-  if (!show) return null;
+  if (!isVisible) return null;
 
   // Colors based on notification type
   const typeConfig = {
@@ -62,7 +70,7 @@ const ToastNotification = ({ message, type = 'info', show, onClose, duration = 3
     }
   };
 
-  const config = typeConfig[type] || typeConfig.info;
+  const config = typeConfig[activeType] || typeConfig.info;
 
   return (
     <div style={{
@@ -98,11 +106,11 @@ const ToastNotification = ({ message, type = 'info', show, onClose, duration = 3
       {config.icon}
       
       <span style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-bright)' }}>
-        {message}
+        {activeMessage}
       </span>
 
       <button 
-        onClick={onClose}
+        onClick={handleClose}
         style={{
           background: 'transparent',
           border: 'none',
