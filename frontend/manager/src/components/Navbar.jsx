@@ -14,7 +14,7 @@ const Navbar = () => {
   return (
     <header className="navbar">
       <Link to="/" className="nav-brand">
-        <img src="/logo.svg" alt="CinePass" style={{ height: '48px', width: 'auto' }} />
+        <img src="/logo.svg?v=2" alt="CinePass" style={{ height: '48px', width: 'auto' }} />
         <span style={{ fontSize: '0.8rem', opacity: 0.8, letterSpacing: '1px', textTransform: 'uppercase', background: 'var(--primary-glow)', padding: '2px 8px', borderRadius: '4px', border: '1px solid var(--primary)', marginLeft: '6px' }}>Manager</span>
       </Link>
 
