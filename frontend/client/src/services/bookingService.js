@@ -52,11 +52,17 @@ const getSeatStatus = async (eventId, seatId) => {
   return res.data
 }
 
+const getUnavailableSeats = async (eventId) => {
+  const res = await bookingApi.get(`/seats/${eventId}/unavailable`)
+  return res.data
+}
+
 export const bookingService = {
   lockSeats,
   confirmBooking,
   getMyBookings,
   getBookingById,
   cancelBooking,
-  getSeatStatus
+  getSeatStatus,
+  getUnavailableSeats
 }

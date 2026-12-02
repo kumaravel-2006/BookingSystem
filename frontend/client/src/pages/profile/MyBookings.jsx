@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { bookingService } from '../../services/bookingService'
+import { eventService } from '../../services/eventService'
 import { useAuth } from '../../hooks/useAuth'
 import { formatCurrency } from '../../utils/formatUtils'
 
@@ -12,8 +13,20 @@ const MyBookings = () => {
   const [selectedTicket, setSelectedTicket] = useState(null)
 
   useEffect(() => {
-    bookingService.getMyBookings()
-      .then(setBookings)
+    Promise.all([
+      bookingService.getMyBookings(),
+      eventService.getEvents().catch(() => [])
+    ])
+      .then(([bookingList, eventList]) => {
+        const eventsArr = eventList.content ?? eventList
+        const eventTitleMap = new Map(eventsArr.map(e => [e.id, e.title]))
+        const enriched = bookingList.map(b => ({
+          ...b,
+          eventTitle: b.eventTitle || eventTitleMap.get(b.eventId) || `Event #${b.eventId}`,
+          seats: b.seats || b.seatIds || []
+        }))
+        setBookings(enriched)
+      })
       .catch((err) => console.error('Failed to load bookings', err))
       .finally(() => setLoading(false))
   }, [])

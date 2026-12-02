@@ -14,8 +14,9 @@ const BookingSuccess = () => {
     )
   }
 
-  const bookingId = booking.id || `CP-${Math.floor(100000 + Math.random() * 900000)}`
+  const bookingId = booking.ticketCode || booking.id || `CP-${Math.floor(100000 + Math.random() * 900000)}`
   const amountPaid = booking.totalAmount || 0
+  const seatList = booking.seats || booking.seatIds || []
 
   return (
     <div style={{ padding: '3rem 0', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
@@ -59,7 +60,7 @@ const BookingSuccess = () => {
           <div>
             <span style={{ fontSize: '0.75rem', color: 'var(--secondary)', textTransform: 'uppercase', fontWeight: 700, letterSpacing: '0.05em' }}>Ticket Receipt</span>
             <h2 style={{ fontSize: '1.75rem', margin: '0.5rem 0 0.25rem 0', color: 'var(--text-bright)', lineHeight: '1.2' }}>
-              {booking.eventTitle || 'Event Ticket'}
+              {booking.eventTitle || `Event #${booking.eventId || ''}`}
             </h2>
           </div>
           <div style={{ textAlign: 'right' }}>
@@ -73,10 +74,10 @@ const BookingSuccess = () => {
           <div>
             <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.25rem' }}>Seats Booked</span>
             <strong style={{ color: 'var(--primary-hover)', fontSize: '1.2rem' }}>
-              {booking.seats?.join(', ') || 'N/A'}
+              {seatList.length > 0 ? seatList.join(', ') : 'N/A'}
             </strong>
             <span style={{ display: 'block', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
-              ({booking.seats?.length || 0} Tickets)
+              ({seatList.length} Tickets)
             </span>
           </div>
 

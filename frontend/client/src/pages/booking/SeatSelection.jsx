@@ -24,20 +24,22 @@ const SeatSelection = () => {
       .then(setEvent)
       .catch(err => console.error('Failed to load event details', err))
 
-    eventService.getSeatMap(eventId)
-      .then(async (seats) => {
-        const updatedSeats = await Promise.all(seats.map(async (seat) => {
-          try {
-            const statusInfo = await bookingService.getSeatStatus(eventId, seat.id);
-            if (statusInfo.locked) {
-              return { ...seat, status: 'LOCKED' };
-            }
-          } catch (err) {
-            console.error(`Failed to get status for seat ${seat.id}`, err);
-          }
-          return seat;
-        }));
-        setSeatMap(updatedSeats);
+    Promise.all([
+      eventService.getSeatMap(eventId),
+      bookingService.getUnavailableSeats(eventId).catch((err) => {
+        console.error('Failed to get unavailable seats', err)
+        return { bookedSeatIds: [], lockedSeatIds: [] }
+      })
+    ])
+      .then(([seats, unavailable]) => {
+        const bookedSet = new Set(unavailable.bookedSeatIds || [])
+        const lockedSet = new Set(unavailable.lockedSeatIds || [])
+        const updatedSeats = seats.map((seat) => {
+          if (bookedSet.has(seat.id)) return { ...seat, status: 'BOOKED' }
+          if (lockedSet.has(seat.id)) return { ...seat, status: 'LOCKED' }
+          return seat
+        })
+        setSeatMap(updatedSeats)
       })
       .finally(() => setSeatLoading(false))
   }, [eventId])
@@ -124,7 +126,7 @@ const SeatSelection = () => {
         <div style={{ textAlign: 'left' }}>
           <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>Selected Seats</span>
           <div style={{ fontSize: '1.25rem', fontWeight: '800', color: 'var(--text-bright)', margin: '0.25rem 0' }}>
-            {selectedSeats.length > 0 ? selectedSeats.map(s => s.id).join(', ')
+            {selectedSeats.length > 0 ? selectedSeats.map(s => `${s.row}${s.number}`).join(', ')
               : 'None'}
           </div>
           <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>

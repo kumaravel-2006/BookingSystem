@@ -18,7 +18,7 @@ const Navbar = () => {
   return (
     <header className="navbar">
       <div className="nav-brand" style={{ cursor: 'pointer' }} onClick={() => navigate('/')}>
-        <img src="/logo.svg" alt="ShowTime" style={{ height: '48px', width: 'auto', borderRadius: '8px' }} />
+        <img src="/logo.svg" alt="CinePass" style={{ height: '48px', width: 'auto' }} />
       </div>
 
       <nav>

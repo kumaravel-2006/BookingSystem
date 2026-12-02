@@ -18,7 +18,7 @@ public class Ticket {
     @JoinColumn(name = "booking_id")
     private Booking booking;
 
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "TEXT")
     private String qrCodeData;
 
     @Column(nullable = false, unique = true)

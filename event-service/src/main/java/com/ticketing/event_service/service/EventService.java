@@ -41,9 +41,9 @@ public class EventService {
         event.setCategory(dto.getCategory());
         event.setDescription(dto.getDescription());
         event.setEventDate(dto.getEventDate());
-        event.setStatus(EventStatus.valueOf(dto.getStatus()));
+        event.setStatus(dto.getStatus() != null ? EventStatus.valueOf(dto.getStatus()) : EventStatus.DRAFT);
         event.setImageUrl(dto.getImageUrl());
-        event.setMinPrice(dto.getMinPrice());
+        event.setMinPrice(dto.getMinPrice() != null ? dto.getMinPrice() : java.math.BigDecimal.ZERO);
         event.setIsHighDemand(dto.getIsHighDemand() != null ? dto.getIsHighDemand() : false);
 
         Venue venue = venueRepository.findById(dto.getVenue().getId())

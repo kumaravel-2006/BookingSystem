@@ -78,4 +78,19 @@ public class SeatLockService {
     public Long getRemainingTTL(Long eventId, Long seatId) {
         return redisTemplate.getExpire(buildKey(eventId, seatId));
     }
+
+    public java.util.Set<Long> getLockedSeatIds(Long eventId) {
+        String prefix = "seat:lock:" + eventId + ":";
+        java.util.Set<String> keys = redisTemplate.keys(prefix + "*");
+        java.util.Set<Long> lockedSeatIds = new java.util.HashSet<>();
+        if (keys != null) {
+            for (String key : keys) {
+                try {
+                    lockedSeatIds.add(Long.valueOf(key.substring(prefix.length())));
+                } catch (NumberFormatException ignored) {
+                }
+            }
+        }
+        return lockedSeatIds;
+    }
 }

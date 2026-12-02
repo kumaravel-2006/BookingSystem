@@ -6,12 +6,15 @@ import com.ticketing.booking_service.model.Booking;
 import com.ticketing.booking_service.model.enums.BookingStatus;
 import com.ticketing.booking_service.model.enums.PaymentStatus;
 import com.ticketing.booking_service.repository.BookingRepository;
+import com.ticketing.booking_service.repository.TicketRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 @Slf4j
 @Service
@@ -19,10 +22,21 @@ import java.util.List;
 public class BookingService {
 
     private final BookingRepository bookingRepository;
+    private final TicketRepository ticketRepository;
     private final SeatLockService seatLockService;
     private final PaymentService paymentService;
     private final TicketService ticketService;
     private final BookingKafkaProducer kafkaProducer;
+
+    public Set<Long> getBookedSeatIds(Long eventId) {
+        Set<Long> booked = new HashSet<>();
+        for (Booking b : bookingRepository.findByEventIdAndStatus(eventId, BookingStatus.CONFIRMED)) {
+            if (b.getSeatIds() != null) {
+                booked.addAll(b.getSeatIds());
+            }
+        }
+        return booked;
+    }
 
     /**
      * Step 1 — Lock seats in Redis + create PENDING booking in DB.
@@ -31,6 +45,13 @@ public class BookingService {
     public BookingResponseDTO lockSeats(SeatLockRequestDTO request, Long userId) {
         if (request.getSeatIds().size() > 6) {
             throw new RuntimeException("Maximum 6 seats allowed per booking.");
+        }
+
+        Set<Long> alreadyBooked = getBookedSeatIds(request.getEventId());
+        for (Long seatId : request.getSeatIds()) {
+            if (alreadyBooked.contains(seatId)) {
+                throw new RuntimeException("Seat " + seatId + " is already booked.");
+            }
         }
 
         // Lock all seats atomically — throws if any seat is taken
@@ -152,6 +173,8 @@ public class BookingService {
         dto.setPaymentStatus(booking.getPaymentStatus().toString());
         dto.setCreatedAt(booking.getCreatedAt());
         dto.setLockExpiresAt(booking.getLockExpiresAt());
+        ticketRepository.findByBookingId(booking.getId())
+                .ifPresent(t -> dto.setTicketCode(t.getTicketCode()));
         return dto;
     }
 }

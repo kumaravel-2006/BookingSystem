@@ -32,20 +32,39 @@ const EventList = () => {
     const fetchEvents = async () => {
       try {
         setLoading(true)
-        const data = await eventService.getEvents({
-          category: activeTypeTab === 'All' ? '' : activeTypeTab,
-          search: searchQuery,
-          sort: selectedSort
-        })
-        setEvents(data.content ?? data)
+        const data = await eventService.getEvents()
+        const list = (data.content ?? data).map(m => ({
+          ...m,
+          ticketPrice: m.minPrice ?? 0,
+          poster: m.imageUrl || '/hero_movie.png',
+          genre: m.category,
+          type: m.category,
+          format: '2D / 3D / IMAX',
+          rating: m.rating || '4.8'
+        }))
+        setEvents(list)
       } catch (err) {
-        console.error('Failed to fetch events')
+        console.error('Failed to fetch events', err)
       } finally {
         setLoading(false)
       }
     }
     fetchEvents()
-  }, [activeTypeTab, searchQuery, selectedSort])
+  }, [])
+
+  const filteredEvents = events
+    .filter(e => {
+      const matchesStatus = e.status === 'PUBLISHED'
+      const matchesType = activeTypeTab === 'All' || (e.category || '').toLowerCase() === activeTypeTab.toLowerCase()
+      const matchesSearch = (e.title || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
+        (e.category || '').toLowerCase().includes(searchQuery.toLowerCase())
+      return matchesStatus && matchesType && matchesSearch
+    })
+    .sort((a, b) => {
+      if (selectedSort === 'price-asc') return Number(a.ticketPrice) - Number(b.ticketPrice)
+      if (selectedSort === 'price-desc') return Number(b.ticketPrice) - Number(a.ticketPrice)
+      return 0
+    })
 
   const handleSelectEvent = (event) => {
     navigate(`/events/${event.id}`)
@@ -73,9 +92,11 @@ const EventList = () => {
 
       {/* Grid listing */}
       <section>
-        {events.length > 0 ? (
+        {loading ? (
+          <div style={{ textAlign: 'center', padding: '3rem', color: 'var(--text-muted)' }}>Loading events...</div>
+        ) : filteredEvents.length > 0 ? (
           <div className="movie-grid">
-            {events.map(event => (
+            {filteredEvents.map(event => (
               <EventCard
                 key={event.id}
                 event={event}

@@ -1,37 +1,53 @@
-import { useEffect, useRef, useCallback } from "react";
+import { useEffect, useRef } from "react";
 
 import { getToken } from "../utils/jwtUtils";
 
 export function useWebSocket(topic, onMessage) {
   const ws = useRef(null)
+  const onMessageRef = useRef(onMessage)
 
-  const connect = useCallback(() => {
-    const token = getToken()
-    const url = `wss://cinepassapi.kumaravel.online/ws?token=${token}`
-    ws.current = new WebSocket(url)
+  useEffect(() => {
+    onMessageRef.current = onMessage
+  }, [onMessage])
 
-    ws.current.onopen = () => {
-      ws.current.send(JSON.stringify({ type: 'SUBSCRIBE', topic }))
-    }
+  useEffect(() => {
+    if (!topic || topic.includes('undefined')) return
 
-    ws.current.onmessage = (event) => {
-      try {
-        const data = JSON.parse(event.data)
-        if (data.topic === topic) onMessage(data.payload)
-      } catch {
-        // ignore bad messages
+    let active = true
+    let retryTimer = null
+
+    const connect = () => {
+      if (!active) return
+      const token = getToken()
+      if (!token) return
+      const url = `wss://cinepassapi.kumaravel.online/ws?token=${token}`
+      ws.current = new WebSocket(url)
+
+      ws.current.onopen = () => {
+        ws.current?.send(JSON.stringify({ type: 'SUBSCRIBE', topic }))
+      }
+
+      ws.current.onmessage = (event) => {
+        try {
+          const data = JSON.parse(event.data)
+          if (data.topic === topic) onMessageRef.current?.(data.payload)
+        } catch {
+          // ignore bad messages
+        }
+      }
+
+      ws.current.onerror = () => {
+        if (active) {
+          retryTimer = setTimeout(connect, 3000)
+        }
       }
     }
 
-    ws.current.onerror = () => {
-      setTimeout(connect, 3000)  // retry after 3 seconds
-    }
-  }, [topic, onMessage])
-
-  useEffect(() => {
     connect()
-    return () => ws.current?.close()
-  }, [connect])
-
-
+    return () => {
+      active = false
+      if (retryTimer) clearTimeout(retryTimer)
+      ws.current?.close()
+    }
+  }, [topic])
 }

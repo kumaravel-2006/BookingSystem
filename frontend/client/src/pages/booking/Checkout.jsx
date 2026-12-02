@@ -236,7 +236,7 @@ const Checkout = () => {
               <h4 style={{ color: 'var(--text-bright)', marginBottom: '1rem' }}>Showtime Information</h4>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.9rem' }}>
                 <div>Seats: <strong>{selectedSeats.length} seat(s)</strong></div>
-                <div>Seats Reserved: <strong>{selectedSeats.map(s => s.id).join(', ')}</strong></div>
+                <div>Seats Reserved: <strong>{selectedSeats.map(s => `${s.row}${s.number}`).join(', ')}</strong></div>
               </div>
             </div>
 

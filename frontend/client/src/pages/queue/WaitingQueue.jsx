@@ -15,20 +15,20 @@ const WaitingQueue = () => {
     const joinQueue = async () => {
       try {
         const status = await queueService.joinQueue(eventId)
+        if (status.status === 'ALLOCATED') {
+          navigate(`/events/${eventId}/seats`)
+          return
+        }
         setQueueStatus(status.position, status.estimatedWaitMinutes)
       } catch (err) {
-        console.error('Failed to join queue')
+        console.error('Failed to join queue', err)
       }
     }
     joinQueue()
-    return () => {
-      queueService.leaveQueue(eventId)
-      clearQueue()
-    }
   }, [eventId])
 
-  // Live queue updates via WebSocket
-  useWebSocket(`/topic/queue/${user?.sub}`, (payload) => {
+  // Live queue updates via WebSocket (backend publishes to /topic/queue/{userId})
+  useWebSocket(user?.userId ? `/topic/queue/${user.userId}` : null, (payload) => {
     if (payload.type === 'QUEUE_UPDATED') {
       setQueueStatus(payload.position, payload.estimatedWaitMinutes)
     }

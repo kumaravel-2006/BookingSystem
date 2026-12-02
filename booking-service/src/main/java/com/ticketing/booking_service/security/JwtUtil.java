@@ -33,7 +33,11 @@ public class JwtUtil {
     }
 
     public Long getUserIdFromToken(String token) {
-        return extractAllClaims(token).get("userId", Long.class);
+        Object userIdObj = extractAllClaims(token).get("userId");
+        if (userIdObj instanceof Number) {
+            return ((Number) userIdObj).longValue();
+        }
+        return null;
     }
 
     public String getRoleFromToken(String token) {

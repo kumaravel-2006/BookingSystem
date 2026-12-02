@@ -1,46 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="220 75 360 250">
   <defs>
-    
-    <radialGradient id="bgGrad" cx="75%" cy="25%" r="85%" fx="75%" fy="25%">
-      <stop offset="0%" stop-color="#371972" />
-      <stop offset="55%" stop-color="#1E1454" />
-      <stop offset="100%" stop-color="#110E36" />
-    </radialGradient>
-
-    
     <linearGradient id="brandGrad" x1="0%" y1="100%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#EC388B" />
       <stop offset="50%" stop-color="#F76B45" />
       <stop offset="100%" stop-color="#FFBE3D" />
     </linearGradient>
 
-    
     <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
       <feGaussianBlur stdDeviation="6" result="blur" />
       <feComposite in="SourceGraphic" in2="blur" operator="over" />
     </filter>
 
-    
     <mask id="ticketMask">
       <rect x="-150" y="-150" width="300" height="300" fill="white" />
-      
       <circle cx="-68" cy="-36" r="10" fill="black" />
       <circle cx="68" cy="-36" r="10" fill="black" />
       <circle cx="-68" cy="36" r="10" fill="black" />
       <circle cx="68" cy="36" r="10" fill="black" />
-      
       <circle cx="-68" cy="-12" r="5" fill="black" />
       <circle cx="-68" cy="12" r="5" fill="black" />
       <circle cx="68" cy="-12" r="5" fill="black" />
       <circle cx="68" cy="12" r="5" fill="black" />
-      
       <rect x="-54" y="-24" width="108" height="48" rx="4" fill="none" stroke="black" stroke-width="3" />
-      
       <line x1="26" y1="-24" x2="26" y2="24" stroke="black" stroke-width="2.5" stroke-dasharray="4 4" />
-      
       <polygon points="46,-14 48,-9 53,-9 49,-6 50,-1 46,-4 42,-1 43,-6 39,-9 44,-9" fill="black" />
       <polygon points="46,4 48,9 53,9 49,12 50,17 46,14 42,17 43,12 39,9 44,9" fill="black" />
-      
       <circle cx="-30" cy="-4" r="6" fill="black" />
       <circle cx="-16" cy="-4" r="6" fill="black" />
       <rect x="-32" y="2" width="18" height="11" rx="2" fill="black" />
@@ -48,36 +32,21 @@
     </mask>
   </defs>
 
-  
-  <rect width="800" height="450" fill="url(#bgGrad)" />
-
-  
   <g transform="translate(400, 148)" filter="url(#softGlow)">
-    
     <g transform="translate(-18, -4) rotate(-40)">
       <rect x="-68" y="-36" width="136" height="72" rx="6" fill="url(#brandGrad)" mask="url(#ticketMask)" />
     </g>
-
-    
     <rect x="-12" y="-27" width="66" height="54" rx="13" fill="#1C144E" />
-
-    
     <rect x="-9" y="-24" width="60" height="48" rx="11" fill="none" stroke="url(#brandGrad)" stroke-width="6.5" />
-
-    
     <path d="M 59 -10 L 78 -22 C 80 -23.5 83 -22 83 -19.5 L 83 19.5 C 83 22 80 23.5 78 22 L 59 10 Z" fill="url(#brandGrad)" />
-
-    
     <path d="M 13 -11.5 L 33 0 L 13 11.5 Z" fill="url(#brandGrad)" stroke="url(#brandGrad)" stroke-width="2" stroke-linejoin="round" />
   </g>
 
-  
-  <text x="400" y="268" text-anchor="middle" font-family="&#39;Segoe UI&#39;, Inter, Roboto, Helvetica, Arial, sans-serif" font-size="60" font-weight="800" letter-spacing="-1">
-    <tspan fill="#FFFFFF">Show</tspan><tspan fill="url(#brandGrad)">Time</tspan>
+  <text x="400" y="268" text-anchor="middle" font-family="'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="60" font-weight="800" letter-spacing="-1">
+    <tspan fill="#FFFFFF">Cine</tspan><tspan fill="url(#brandGrad)">Pass</tspan>
   </text>
 
-  
-  <text x="400" y="304" text-anchor="middle" font-family="&#39;Segoe UI&#39;, Inter, Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#CBD2E6" letter-spacing="0.8">
+  <text x="400" y="304" text-anchor="middle" font-family="'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#CBD2E6" letter-spacing="0.8">
     Book. Watch. Enjoy.
   </text>
 </svg>
